@@ -1,0 +1,229 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Poppins:wght@500;700&display=swap');
+
+* {
+  box-sizing: border-box;
+  transition: all 0.3s ease-in-out;
+}
+
+body {
+  background: #0d1117;
+  color: #ffffff;
+  font-family: 'Inter', sans-serif;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 20px;
+  min-height: 100vh;
+  margin: 0;
+}
+
+h1, h2 {
+  font-family: 'Poppins', sans-serif;
+  text-align: center;
+  margin-bottom: 20px;
+  line-height: 1.2;
+  background: linear-gradient(to right, #00ffa2, #00cfff);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-shadow: 0 0 10px rgba(0, 255, 170, 0.3);
+}
+
+/* ========== MOVIE CARD SECTION ========== */
+
+.movie-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 20px;
+  width: 100%;
+  max-width: 900px;
+  margin-top: 30px;
+}
+
+.movie-card {
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 12px;
+  padding: 20px;
+  text-align: center;
+  backdrop-filter: blur(8px);
+  box-shadow: 0 0 10px rgba(0, 255, 170, 0.1);
+}
+
+.movie-card h2 {
+  font-size: 20px;
+  color: #00ffa2;
+  margin-bottom: 10px;
+}
+
+.movie-card p {
+  margin: 5px 0 15px;
+  font-size: 16px;
+}
+
+.movie-card button {
+  padding: 10px 16px;
+  font-weight: 600;
+  border: none;
+  border-radius: 25px;
+  background: linear-gradient(to right, #00ffa2, #00cfff);
+  color: #000;
+  cursor: pointer;
+}
+
+.movie-card button:hover {
+  transform: scale(1.05);
+}
+
+/* ========== SEAT BOOKING SECTION ========== */
+
+.container {
+  perspective: 1000px;
+  margin-bottom: 20px;
+  border-radius: 15px;
+  padding: 20px;
+  background: rgba(255, 255, 255, 0.03);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(6px);
+}
+
+.row {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 10px;
+}
+
+.seat {
+  background-color: #2b2f3a;
+  height: 30px;
+  width: 36px;
+  margin: 6px;
+  border-radius: 8px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.seat.selected {
+  background: linear-gradient(135deg, #00ff8a, #00cfff);
+  box-shadow: 0 0 12px rgba(0, 255, 170, 0.7);
+}
+
+.seat.sold {
+  background-color: #6b7280;
+  cursor: not-allowed;
+}
+
+.seat:hover:not(.sold):not(.selected) {
+  transform: scale(1.15);
+  background-color: #00cfff;
+  box-shadow: 0 0 12px #00cfff;
+  cursor: pointer;
+}
+
+.screen {
+  background: linear-gradient(to bottom, #ffffff, #d1d5db);
+  height: 100px;
+  width: 100%;
+  margin: 25px 0;
+  transform: rotateX(-48deg);
+  box-shadow: 0 6px 20px rgba(255, 255, 255, 0.4);
+  border-radius: 10px;
+}
+
+/* Seat legend */
+.showcase {
+  background: rgba(255, 255, 255, 0.03);
+  padding: 10px 20px;
+  border-radius: 12px;
+  color: #ccc;
+  list-style-type: none;
+  display: flex;
+  justify-content: space-between;
+  max-width: 400px;
+  margin: 10px auto 30px;
+}
+
+.showcase li {
+  display: flex;
+  align-items: center;
+  margin: 0 10px;
+}
+
+.showcase small {
+  margin-left: 8px;
+  font-size: 14px;
+}
+
+/* ========== BOOKING TEXT ========== */
+
+.text {
+  margin: 10px 0;
+  font-size: 18px;
+  color: #ffffff;
+}
+
+.text span {
+  color: #00ffa2;
+  font-weight: 600;
+}
+
+/* ========== BUTTONS ========== */
+
+.confirm-btn {
+  margin-top: 20px;
+  padding: 12px 24px;
+  font-weight: 600;
+  font-size: 16px;
+  border: none;
+  border-radius: 30px;
+  background: linear-gradient(to right, #00ffa2, #00cfff);
+  color: #111;
+  cursor: pointer;
+  transition: transform 0.2s ease;
+  text-decoration: none;
+  display: inline-block;
+}
+
+.confirm-btn:hover {
+  transform: scale(1.05);
+}
+
+/* ========== CONFIRMATION PAGE ========== */
+
+.confirmation-box {
+  padding: 20px;
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 15px;
+  max-width: 500px;
+  text-align: center;
+  backdrop-filter: blur(6px);
+  box-shadow: 0 0 12px rgba(0, 255, 170, 0.2);
+  margin: 20px auto;
+}
+
+.confirmation-box p {
+  margin: 10px 0;
+  font-size: 18px;
+}
+
+/* ========== ANIMATIONS ========== */
+
+@keyframes pulse {
+  0% {
+    transform: scale(1);
+    box-shadow: 0 0 0px rgba(0, 255, 170, 0.5);
+  }
+  50% {
+    transform: scale(1.15);
+    box-shadow: 0 0 14px rgba(0, 255, 170, 0.9);
+  }
+  100% {
+    transform: scale(1);
+    box-shadow: 0 0 0px rgba(0, 255, 170, 0.5);
+  }
+}
+
+.seat.pulse {
+  animation: pulse 0.3s ease-in-out;
+}

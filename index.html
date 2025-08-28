@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Booking Successful</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    .success-container {
+      max-width: 700px;
+      margin: 40px auto;
+      padding: 20px;
+      background: rgba(255, 255, 255, 0.05);
+      border-radius: 12px;
+      backdrop-filter: blur(8px);
+      box-shadow: 0 0 16px rgba(0, 255, 170, 0.15);
+      text-align: center;
+    }
+
+    .success-container h1 {
+      color: #00ffa2;
+      margin-bottom: 10px;
+    }
+
+    .success-container p {
+      font-size: 16px;
+      margin-bottom: 20px;
+      color: #ccc;
+    }
+
+    .booking-details {
+      background: #161b22;
+      border-radius: 10px;
+      padding: 20px;
+      text-align: left;
+      margin-bottom: 20px;
+    }
+
+    .booking-details div {
+      display: flex;
+      justify-content: space-between;
+      padding: 8px 0;
+      border-bottom: 1px solid #2b2f3a;
+    }
+
+    .booking-details div:last-child {
+      border-bottom: none;
+    }
+
+    .qr-section {
+      margin-top: 20px;
+    }
+
+    .button-group {
+      margin-top: 20px;
+    }
+
+    .button-group button {
+      margin: 8px;
+      padding: 10px 16px;
+      font-size: 14px;
+      border: none;
+      border-radius: 25px;
+      background: #00cfff;
+      color: #000;
+      cursor: pointer;
+    }
+
+    .button-group button:hover {
+      transform: scale(1.05);
+    }
+
+    .warning {
+      color: yellow;
+      margin-top: 20px;
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+  <div class="success-container">
+    <h1>✅ Booking Successful!</h1>
+    <p>Your movie tickets have been booked successfully.</p>
+    <p>A confirmation email has been sent to <strong id="email"></strong>.</p>
+
+    <div class="booking-details" id="detailsBox">
+      <div><span>🎬 Movie</span><span id="movieName"></span></div>
+      <div><span>👤 Name</span><span id="userName"></span></div>
+      <div><span>📧 Email</span><span id="emailDisplay"></span></div>
+      <div><span>💺 Seats</span><span id="seatLabels"></span></div>
+      <div><span>💰 Amount Paid</span><span>₹<span id="totalCost"></span></span></div>
+      <div><span>🆔 Booking ID</span><span id="bookingId"></span></div>
+    </div>
+
+    <div class="qr-section">
+      <img id="qrCode" src="" alt="QR Code" />
+      <p>Scan for quick entry</p>
+    </div>
+
+    <p class="warning">⚠️ Please arrive 15 minutes before the show time</p>
+
+    <div class="button-group">
+      <button onclick="window.location.href='index.html'">🎬 Book Another Movie</button>
+      <button onclick="window.print()">🖨️ Print Ticket</button>
+      <button id="downloadBtn">⬇️ Download Ticket</button>
+    </div>
+  </div>
+
+  <script>
+    // Load data with default values
+    const movie = localStorage.getItem("movieName") || "Unknown";
+    const user = localStorage.getItem("userName") || "Guest";
+    const email = localStorage.getItem("userEmail") || "Not Provided";
+    const seats = JSON.parse(localStorage.getItem("selectedSeatLabels") || "[]");
+    const total = localStorage.getItem("totalCost") || "0";
+    const bookingId = localStorage.getItem("bookingId") || "N/A";
+
+    // Inject data
+    document.getElementById("movieName").textContent = movie;
+    document.getElementById("userName").textContent = user;
+    document.getElementById("email").textContent = email;
+    document.getElementById("emailDisplay").textContent = email;
+    document.getElementById("seatLabels").textContent = seats.length ? seats.join(", ") : "No seats selected";
+    document.getElementById("totalCost").textContent = total;
+    document.getElementById("bookingId").textContent = bookingId;
+
+    // QR Code - Only generate if booking ID exists
+    const qrImg = document.getElementById("qrCode");
+    if (bookingId !== "N/A") {
+      qrImg.src = `https://chart.googleapis.com/chart?cht=qr&chs=180x180&chl=${bookingId}`;
+    } else {
+      qrImg.alt = "QR Code Unavailable";
+    }
+
+    // Download button
+    document.getElementById("downloadBtn").addEventListener("click", () => {
+      const element = document.getElementById("detailsBox");
+      html2canvas(element).then(canvas => {
+        const link = document.createElement("a");
+        link.download = "ticket.png";
+        link.href = canvas.toDataURL();
+        link.click();
+      });
+    });
+  </script>
+
+  <!-- html2canvas for ticket download -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+</body>
+</html>

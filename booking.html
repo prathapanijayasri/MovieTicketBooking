@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Book Seats</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <h1>Book Movie Tickets</h1>
+
+  <form id="bookingForm">
+    <label for="movieTitle">Selected Movie</label>
+    <input type="text" id="movieTitle" readonly />
+
+    <label for="name">Your Name</label>
+    <input type="text" id="name" required />
+
+    <label for="email">Email Address</label>
+    <input type="email" id="email" required />
+  </form>
+
+  <ul class="showcase">
+    <li><div class="seat"></div><small>Available</small></li>
+    <li><div class="seat selected"></div><small>Selected</small></li>
+    <li><div class="seat sold"></div><small>Occupied</small></li>
+  </ul>
+
+  <div class="container" id="seatContainer"></div>
+
+  <p class="text">
+    You have selected <span id="count">0</span> seat(s) for a price of RS.<span id="total">0</span>
+  </p>
+
+  <button id="confirmBtn" class="confirm-btn">✅ Confirm Booking</button>
+
+  <script src="script.js"></script>
+</body>
+</html>
